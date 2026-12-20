@@ -1,0 +1,18 @@
+{
+  "baseline": {
+    "demographic_parity_difference": 0.475,
+    "demographic_parity_ratio": 0.2789,
+    "equalized_odds_difference": 0.2097,
+    "f1_female": 0.7059,
+    "f1_male": 0.9137,
+    "f1_gap_female_minus_male": -0.2079
+  },
+  "drifted": {
+    "demographic_parity_difference": 0.3813,
+    "demographic_parity_ratio": 0.2675,
+    "equalized_odds_difference": 0.2936,
+    "f1_female": 0.5882,
+    "f1_male": 0.619,
+    "f1_gap_female_minus_male": -0.0308
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "dataset_drift": true,
+  "number_of_drifted_columns": 9,
+  "share_of_drifted_columns": 0.6923,
+  "drifted_features": [
+    {
+      "feature": "target",
+      "stattest": "Z-test p_value",
+      "drift_score": 0.0
+    },
+    {
+      "feature": "prediction",
+      "stattest": "Z-test p_value",
+      "drift_score": 0.0012
+    },
+    {
+      "feature": "age",
+      "stattest": "K-S p_value",
+      "drift_score": 0.017759
+    },
+    {
+      "feature": "oldpeak",
+      "stattest": "K-S p_value",
+      "drift_score": 0.0
+    },
+    {
+      "feature": "resting_bp_s",
+      "stattest": "K-S p_value",
+      "drift_score": 0.0
+    },
+    {
+      "feature": "chest_pain_type",
+      "stattest": "chi-square p_value",
+      "drift_score": 1e-06
+    },
+    {
+      "feature": "resting_ecg",
+      "stattest": "chi-square p_value",
+      "drift_score": 0.024444
+    },
+    {
+      "feature": "exercise_angina",
+      "stattest": "Z-test p_value",
+      "drift_score": 0.0
+    },
+    {
+      "feature": "ST_slope",
+      "stattest": "chi-square p_value",
+      "drift_score": 0.0
+    }
+  ],
+  "age_drift": {
+    "drift_detected": true,
+    "stattest": "K-S p_value",
+    "drift_score": 0.017759
+  },
+  "target_drift": {
+    "drift_detected": true,
+    "stattest": "Z-test p_value",
+    "drift_score": 0.0
+  }
+}

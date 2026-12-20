@@ -1,0 +1,15 @@
+global:
+  resolve_timeout: 1m
+
+route:
+  group_by: ["alertname", "service"]
+  group_wait: 5s
+  group_interval: 15s
+  repeat_interval: 1h
+  receiver: "mlops-webhook-log"
+
+receivers:
+  - name: "mlops-webhook-log"
+    webhook_configs:
+      - url: "http://ml-exporter:8000/alert-webhook"
+        send_resolved: true

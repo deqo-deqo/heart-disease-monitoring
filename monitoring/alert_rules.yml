@@ -1,0 +1,33 @@
+groups:
+  - name: ml_model_quality_alerts
+    interval: 5s
+    rules:
+      - alert: ModelF1ScoreDropped
+        expr: heart_model_f1_score < 0.78
+        for: 10s
+        labels:
+          severity: critical
+          service: heart-disease-classifier
+        annotations:
+          summary: "Деградация качества модели CatBoost (F1 ниже порога 0.78)"
+          description: "Текущий F1-score модели упал до {{ printf \"%.3f\" $value }} (порог: 0.78). Проверьте отчёт Evidently на наличие data/target drift."
+
+      - alert: ModelDataDriftDetected
+        expr: heart_data_drift_detected == 1
+        for: 10s
+        labels:
+          severity: warning
+          service: heart-disease-classifier
+        annotations:
+          summary: "Обнаружен дрифт данных во входном потоке"
+          description: "Доля признаков с дрифтом: {{ printf \"%.2f\" $value }}. Средний возраст и/или баланс классов отклонились от референса."
+
+      - alert: ModelFairnessGapHigh
+        expr: abs(heart_fairness_f1_gap_by_sex) > 0.15
+        for: 15s
+        labels:
+          severity: warning
+          service: heart-disease-classifier
+        annotations:
+          summary: "Высокий разрыв качества (Fairness Gap) по признаку sex"
+          description: "Разница F1 между группами female и male составила {{ printf \"%.3f\" $value }} (порог: 0.15)."
